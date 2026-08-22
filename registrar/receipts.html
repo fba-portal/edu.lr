@@ -718,11 +718,17 @@ function convertAmount(amount, fromCurrency){
 // with "cannot insert a non-DEFAULT value into column amount_lrd".
 // exchange_rate itself has a DB default of 200 (NOT NULL), matching
 // EXCHANGE_RATE below, so we don't need to send that either.
+//
+// `amount` (paired with `currency`) is the NATIVE amount exactly as the
+// registrar typed it — the printed receipt, the receipts table column,
+// "Amount in words", and the LRD⇄USD "Equivalent" line all read r.amount,
+// not amount_usd/amount_lrd. It must be sent explicitly on every insert or
+// those all render as $0.00 / L$0.00 even though amount_usd saved fine.
 function bothCurrencyAmounts(amount, currency){
   const n = Number(amount)||0;
   return currency === 'USD'
-    ? { amount_usd: n }
-    : { amount_usd: convertAmount(n, 'LRD') };
+    ? { amount: n, amount_usd: n }
+    : { amount: n, amount_usd: convertAmount(n, 'LRD') };
 }
 function updateConversionPreview(){
   const note = document.getElementById('convertNote');
