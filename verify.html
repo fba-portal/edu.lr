@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Student Verification — F. Bambayan Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crimson-deep:#0f4d6e; --crimson:#1575a8; --crimson-bright:#1b9be0;
+    --gold:#2482d9; --gold-deep:#1a63a8; --gold-light:#8ec2f3;
+    --navy:#0d2130; --navy-2:#183448; --navy-3:#22445c;
+    --cream:#eaf3fc; --paper:#fbfdff; --ink:#121a1e; --muted:#6b7885;
+    --line:#cadbeb; --success:#1F5C1F; --success-bg:#e7f3e7;
+    --warn:#8a5a06; --warn-bg:#fbf1de; --danger:#a3122b; --danger-bg:#fbe9ec;
+    --shadow:0 24px 60px -24px rgba(10,16,20,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; min-height:100dvh; background:
+      radial-gradient(1100px 520px at 12% -10%, #163a55 0%, transparent 60%),
+      radial-gradient(900px 480px at 110% 0%, #0d5f8e 0%, transparent 55%),
+      var(--navy);
+    color:var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center; padding:28px 16px 40px;
+  }
+  h1,h2,.display{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  .top-id{display:flex;align-items:center;gap:10px;color:#dbe9f7;margin-bottom:20px;text-align:center;}
+  .top-id img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover;flex:none;}
+  .top-id .t1{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;}
+  .top-id .t2{font-size:14px;font-weight:700;}
+
+  .card{
+    width:100%; max-width:440px; background:var(--paper); border-radius:18px;
+    box-shadow:var(--shadow); overflow:hidden; border:1px solid rgba(255,255,255,.08);
+  }
+
+  /* ---- status ribbon ---- */
+  .status-ribbon{padding:14px 20px; display:flex; align-items:center; gap:10px; font-weight:800;
+    font-size:13px; letter-spacing:.02em;}
+  .status-ribbon.ok{background:var(--success-bg); color:var(--success);}
+  .status-ribbon.warn{background:var(--warn-bg); color:var(--warn);}
+  .status-ribbon.bad{background:var(--danger-bg); color:var(--danger);}
+  .status-ribbon svg{width:18px;height:18px;flex:none;}
+
+  .card-body{padding:26px 24px 22px;}
+  .verify-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .verify-head img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;
+    border:1.5px solid var(--line); flex:none;}
+  .verify-head .vh-super{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .verify-head .vh-title{font-size:15px;font-weight:800;color:var(--navy);line-height:1.25;}
+
+  .id-avatar{width:88px;height:88px;border-radius:16px;margin:2px auto 14px;object-fit:cover;
+    display:block;background:linear-gradient(135deg,var(--crimson),var(--gold));
+    box-shadow:0 10px 24px -10px rgba(20,90,140,.5), 0 0 0 4px #fff, 0 0 0 5px var(--line);}
+  .id-avatar.initials{display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Fraunces',serif;font-weight:800;font-size:30px;letter-spacing:.02em;}
+
+  .id-name{text-align:center;font-size:21px;font-weight:800;color:var(--navy);line-height:1.25;}
+  .id-code{text-align:center;margin-top:5px;}
+  .id-code span{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;
+    background:var(--cream);color:var(--crimson-deep);padding:4px 12px;border-radius:20px;
+    letter-spacing:.04em;border:1px solid var(--line);}
+
+  .id-facts{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .id-facts .fact{background:var(--paper);padding:12px 14px;}
+  .id-facts .fact.span2{grid-column:1 / -1;}
+  .fact .fk{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;}
+  .fact .fv{font-size:13.5px;font-weight:700;color:var(--ink);margin-top:3px;}
+
+  .verified-note{display:flex;gap:9px;align-items:flex-start;margin-top:18px;padding:12px 14px;
+    background:var(--cream);border-radius:10px;font-size:11.5px;color:var(--navy-2);line-height:1.55;}
+  .verified-note svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--crimson);}
+
+  /* ---- staff gate ---- */
+  .staff-gate{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:18px;text-align:center;}
+  .staff-gate p{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.6;}
+  .btn-staff{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;
+    text-decoration:none;font-weight:700;font-size:13px;padding:11px 20px;border-radius:10px;
+    box-shadow:0 10px 22px -12px rgba(13,33,48,.6);}
+  .btn-staff svg{width:16px;height:16px;}
+
+  /* ---- full record (staff view) ---- */
+  .full-record{margin-top:6px;}
+  .fr-badge{display:inline-flex;align-items:center;gap:6px;background:#eef8ee;color:var(--success);
+    font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+    padding:5px 11px;border-radius:20px;margin-bottom:14px;}
+  .fr-badge svg{width:13px;height:13px;}
+  .fr-section{margin-top:18px;}
+  .fr-section h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-deep);
+    font-weight:800;margin:0 0 8px;padding-bottom:6px;border-bottom:1.5px solid var(--line);}
+  .fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+  .fr-grid .fitem.span2{grid-column:1 / -1;}
+  .fr-grid .fk{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;}
+  .fr-grid .fv{font-size:13px;font-weight:600;color:var(--ink);margin-top:2px;line-height:1.4;}
+  .fr-grid .fv.empty{color:#a9b3bc;font-weight:400;font-style:italic;}
+
+  .declaration-seal{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:14px 16px;
+    background:var(--success-bg);border:1.5px solid #bfe0bf;border-radius:12px;color:var(--success);}
+  .declaration-seal svg{width:20px;height:20px;flex:none;margin-top:1px;}
+  .declaration-seal b{display:block;font-size:12.5px;font-weight:800;}
+  .declaration-seal span{display:block;font-size:11px;font-weight:500;margin-top:3px;color:#2c5c2c;line-height:1.5;}
+
+  .card-foot{padding:14px 24px 20px;text-align:center;}
+  .card-foot .signed-in{font-size:11px;color:var(--muted);margin-bottom:10px;}
+  .card-foot .signed-in b{color:var(--ink);}
+  .btn-logout{font-size:11.5px;color:var(--crimson-deep);text-decoration:underline;cursor:pointer;
+    background:none;border:none;font-family:inherit;padding:0;}
+
+  /* ---- states ---- */
+  .state-box{text-align:center;padding:40px 24px;}
+  .state-box svg{width:44px;height:44px;color:var(--muted);margin-bottom:14px;}
+  .state-box h2{font-size:16px;color:var(--navy);margin:0 0 6px;}
+  .state-box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6;max-width:34ch;margin:0 auto;}
+  .spinner{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);
+    border-top-color:var(--crimson);animation:spin .8s linear infinite;margin:0 auto 16px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .legal{max-width:440px;text-align:center;margin-top:18px;font-size:10.5px;color:#9db2c4;line-height:1.7;}
+  .legal a{color:#bcd6ec;text-decoration:underline;}
+</style>
+</head>
+<body>
+
+  <div class="top-id">
+    <img id="topLogo" alt="F. Bambayan Academy crest">
+    <div>
+      <div class="t1">Republic of Liberia · Ministry of Education</div>
+      <div class="t2">F. Bambayan Academy — Student Verification</div>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="card-body">
+      <div class="state-box" id="loadingState">
+        <div class="spinner"></div>
+        <h2>Verifying…</h2>
+        <p>Checking this Student ID# against F. Bambayan Academy's official records.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:16px;">
+    <button id="openPdfBtn" class="btn-staff" style="display:none;border:none;font-family:inherit;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2v6h6"/><path d="M6 2h8l6 6v14H6z"/><path d="M9 15h6M9 11h3"/></svg>
+      Open as PDF
+    </button>
+  </div>
+
+  <div class="legal" id="legalNote" style="display:none;">
+    This page is generated live from F. Bambayan Academy's official records — the QR code itself
+    stores no personal data, only a reference number, so this always reflects the student's
+    current status. Not affiliated with the Liberia Ministry of Education's public verification
+    services. Questions? Contact the Registrar's Office.
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-api.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  const FBA_LOGO = "assets/images/fba-logo.png";
+  document.getElementById('topLogo').src = FBA_LOGO;
+
+  const STAFF_ROLES = ["super_admin","ict","principal","registrar","head_master","teacher"];
+
+  function el(tag, cls, html){
+    const n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(html !== undefined) n.innerHTML = html;
+    return n;
+  }
+  function escapeHtml(s){
+    return (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function initials(name){
+    return (name || '?').trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
+  }
+  function fmtDate(d){
+    if(!d) return '';
+    const dt = new Date(d.length <= 10 ? d + 'T00:00:00' : d);
+    if(isNaN(dt)) return d;
+    return dt.toLocaleDateString('en-GB', { day:'2-digit', month:'long', year:'numeric' });
+  }
+  function statusMeta(status){
+    const s = (status || '').toLowerCase();
+    if(s === 'active') return { cls:'ok', label:'Active — currently enrolled', icon:'M9 12l2 2 4-4' };
+    if(s === 'pending') return { cls:'warn', label:'Pending — registration in progress', icon:'M12 8v5M12 16.5h.01' };
+    if(s === 'graduated') return { cls:'ok', label:'Graduated', icon:'M9 12l2 2 4-4' };
+    if(s === 'withdrawn' || s === 'transferred') return { cls:'warn', label:'Withdrawn — no longer enrolled', icon:'M12 8v5M12 16.5h.01' };
+    if(s === 'dropped') return { cls:'bad', label:'Dropped — no longer enrolled', icon:'M18 6L6 18M6 6l12 12' };
+    return { cls:'warn', label:'Status unavailable', icon:'M12 8v5M12 16.5h.01' };
+  }
+  function fv(v, fallback){
+    const has = v !== null && v !== undefined && String(v).trim() !== '';
+    return has ? `<div class="fv">${escapeHtml(v)}</div>` : `<div class="fv empty">${fallback || 'Not on file'}</div>`;
+  }
+
+  function renderCardShell(){
+    const body = document.querySelector('#card .card-body');
+    body.innerHTML = '';
+    return body;
+  }
+
+  function renderNotFound(){
+    const body = renderCardShell();
+    const box = el('div','state-box');
+    box.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/></svg>
+      <h2>No matching student found</h2>
+      <p>This Student ID# doesn't match any record at F. Bambayan Academy. If you believe this is an error, please contact the Registrar's Office.</p>`;
+    body.appendChild(box);
+    document.getElementById('legalNote').style.display = 'block';
+  }
+
+  function renderError(msg){
+    const body = renderCardShell();
+    const box = el('div','state-box');
+    box.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 9v4M12 16.5h.01"/><path d="M10.3 3.9L1.8 18a1.8 1.8 0 001.5 2.7h17.4a1.8 1.8 0 001.5-2.7L13.7 3.9a1.8 1.8 0 00-3.4 0z"/></svg>
+      <h2>Couldn't load this record</h2>
+      <p>${escapeHtml(msg || 'Please check your connection and try scanning again.')}</p>`;
+    body.appendChild(box);
+    document.getElementById('legalNote').style.display = 'block';
+  }
+
+  function renderNoId(){
+    const body = renderCardShell();
+    const box = el('div','state-box');
+    box.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+      <h2>No Student ID# provided</h2>
+      <p>Scan the QR code on an official F. Bambayan Academy Student Profile, or open a verification link with a Student ID# attached.</p>`;
+    body.appendChild(box);
+    document.getElementById('legalNote').style.display = 'block';
+  }
+
+  function photoSrc(photoExtra){
+    return (photoExtra && typeof photoExtra === 'string' && photoExtra.startsWith('data:image')) ? photoExtra : null;
+  }
+
+  async function renderVerified(pub, staffProfile, fullRow){
+    const body = renderCardShell();
+
+    const cardEl = document.getElementById('card');
+    const oldRibbon = cardEl.querySelector('.status-ribbon');
+    if(oldRibbon) oldRibbon.remove();
+    const meta = statusMeta(pub.status);
+    const ribbon = el('div', 'status-ribbon ' + meta.cls,
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/><path d="${meta.icon}"/></svg><span>${escapeHtml(meta.label)}</span>`);
+    cardEl.insertBefore(ribbon, body);
+
+    const head = el('div','verify-head', `
+      <img src="${FBA_LOGO}" alt="">
+      <div><div class="vh-super">Official record</div><div class="vh-title">F. Bambayan Academy — Kolahun District, Liberia</div></div>`);
+    body.appendChild(head);
+
+    const extra = (fullRow && fullRow.profile_extra) || {};
+    const photo = photoSrc(extra.photoData);
+    const avatar = photo
+      ? `<img class="id-avatar" src="${photo}" alt="">`
+      : `<div class="id-avatar initials">${escapeHtml(initials(pub.full_name))}</div>`;
+
+    body.insertAdjacentHTML('beforeend', `
+      ${avatar}
+      <div class="id-name">${escapeHtml(pub.full_name || 'Unnamed Student')}</div>
+      <div class="id-code"><span>${escapeHtml(pub.student_id || '—')}</span></div>
+    `);
+
+    const facts = el('div','id-facts');
+    facts.innerHTML = `
+      <div class="fact"><div class="fk">Grade</div><div class="fv">${escapeHtml(pub.grade_name || '—')}</div></div>
+      <div class="fact"><div class="fk">Section</div><div class="fv">${escapeHtml(pub.section_name || '—')}</div></div>
+      <div class="fact span2"><div class="fk">Academic Year</div><div class="fv">${escapeHtml(pub.academic_year_label || '—')}</div></div>
+    `;
+    body.appendChild(facts);
+
+    body.insertAdjacentHTML('beforeend', `
+      <div class="verified-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Verified just now against F. Bambayan Academy's official Supabase records — this is a live lookup, not a static copy printed into the QR code.</span>
+      </div>`);
+
+    if(fullRow){
+      renderFullRecord(body, fullRow, extra, staffProfile);
+    }
+
+    document.getElementById('legalNote').style.display = 'block';
+
+    const pdfBtn = document.getElementById('openPdfBtn');
+    if(pdfBtn) pdfBtn.style.display = 'inline-flex';
+  }
+
+  /** Renders the current verification card to a real PDF (same html2canvas
+   *  + jsPDF technique used in registrar/student-profile.html) and hands
+   *  the browser that PDF directly, so scanning the QR opens a PDF in
+   *  whatever browser/app the phone uses \u2014 no app-specific viewer needed.
+   *  On any failure (e.g. an image without CORS headers taints the canvas)
+   *  this simply leaves the normal web-page view in place. */
+  async function renderCardAsPdf(){
+    const pdfBtn = document.getElementById('openPdfBtn');
+    const original = pdfBtn ? pdfBtn.textContent : null;
+    try{
+      if(pdfBtn){ pdfBtn.textContent = 'Preparing PDF\u2026'; pdfBtn.disabled = true; }
+      document.getElementById('legalNote').style.display = 'none';
+      await new Promise(r => setTimeout(r, 150)); // let images finish painting
+      const canvas = await html2canvas(document.getElementById('card'), { scale:2, backgroundColor:'#ffffff', useCORS:true });
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p','pt','a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const imgW = pageWidth;
+      const imgH = canvas.height * (imgW / canvas.width);
+      let heightLeft = imgH, position = 0;
+      const imgData = canvas.toDataURL('image/png');
+      pdf.addImage(imgData, 'PNG', 0, position, imgW, imgH);
+      heightLeft -= pageHeight;
+      while(heightLeft > 0){
+        position = heightLeft - imgH;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgW, imgH);
+        heightLeft -= pageHeight;
+      }
+      window.location.replace(pdf.output('bloburl'));
+    }catch(err){
+      console.error('[Verify] Could not render as PDF \u2014 showing the web page instead', err);
+      document.getElementById('legalNote').style.display = 'block';
+      if(pdfBtn){ pdfBtn.textContent = original; pdfBtn.disabled = false; }
+    }
+  }
+
+  function renderFullRecord(body, row, extra, staffProfile){
+    const wrap = el('div','full-record');
+    wrap.innerHTML = `
+      <div class="fr-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+        Full record — staff view
+      </div>`;
+
+    function section(title, items){
+      const s = el('div','fr-section');
+      const grid = items.map(it => `<div class="fitem${it.span2?' span2':''}"><div class="fk">${escapeHtml(it.k)}</div>${fv(it.v, it.fallback)}</div>`).join('');
+      s.innerHTML = `<h3>${escapeHtml(title)}</h3><div class="fr-grid">${grid}</div>`;
+      return s;
+    }
+
+    wrap.appendChild(section('Identification', [
+      { k:'Last Name', v: extra.lastName },
+      { k:'First Name', v: extra.firstName },
+      { k:'Middle Name', v: extra.middleName },
+      { k:'Provisional ID#', v: extra.provId },
+      { k:'National ID#', v: extra.natlId || row.national_id },
+      { k:'Date of Birth', v: fmtDate(extra.dob || row.date_of_birth) },
+      { k:'Gender', v: extra.gender || row.gender },
+      { k:'Marital Status', v: extra.maritalStatus },
+      { k:'Nationality', v: extra.nationality || row.nationality },
+      { k:'County', v: extra.county || row.county },
+      { k:'State / Region', v: extra.stateRegion },
+      { k:'Student Type', v: extra.studentType },
+    ]));
+
+    wrap.appendChild(section('Admission Details', [
+      { k:'Year of Provisional Admission', v: fmtDate(extra.provAdmDate) },
+      { k:'Year of Regular Admission', v: fmtDate(extra.regAdmDate) },
+      { k:'Address at Time of Admission', v: extra.admAddress, span2:true },
+      { k:'Current Address', v: extra.currentAddress, span2:true },
+      { k:'Registration Status', v: extra.regStatus || row.status },
+    ]));
+
+    wrap.appendChild(section('Contact', [
+      { k:'Email', v: extra.email },
+      { k:'Contact #', v: extra.phone },
+    ]));
+
+    wrap.appendChild(section('Previous School', [
+      { k:'School Accepted From', v: extra.schoolAccepted },
+      { k:'School Location', v: extra.schoolLocation },
+    ]));
+
+    wrap.appendChild(section('Academic Program', [
+      { k:'Name of School', v: extra.college || row.school_name },
+      { k:'Grade Level', v: extra.department },
+      { k:'Class / Section', v: extra.degree },
+      { k:'Academic Year', v: extra.major || row.academic_year_label },
+      { k:'Track / Program', v: extra.minorPathway },
+    ]));
+
+    wrap.appendChild(section('Parent / Guardian', [
+      { k:'Name', v: extra.parentName, span2:true },
+      { k:'Address', v: extra.parentAddress, span2:true },
+      { k:'Contact #', v: extra.parentPhone },
+    ]));
+
+    wrap.appendChild(section('Emergency Contact', [
+      { k:'Name', v: row.emergency_contact_name || extra.emergName, span2:true },
+      { k:'Address', v: extra.emergAddress, span2:true },
+      { k:'Contact #', v: row.emergency_contact_phone || extra.emergPhone },
+      { k:'Relationship', v: row.emergency_contact_relationship },
+    ]));
+
+    if(row.has_medical_conditions || extra.allergies || row.blood_group){
+      wrap.appendChild(section('Medical', [
+        { k:'Blood Group', v: row.blood_group },
+        { k:'Allergies', v: row.allergies },
+        { k:'Conditions', v: row.medical_conditions_detail, span2:true },
+      ]));
+    }
+
+    wrap.appendChild(section('Account / Portal', [
+      { k:'Username', v: extra.portalUsername },
+      { k:'FBA / School Email', v: extra.schoolEmail },
+    ]));
+
+    if(Array.isArray(extra.docs) ? extra.docs.length : (extra.docs && Object.keys(extra.docs).length)){
+      const docNames = Array.isArray(extra.docs)
+        ? extra.docs.map(d => d && d.name).filter(Boolean)
+        : Object.keys(extra.docs).map(k => (extra.docs[k] && extra.docs[k].name) || k);
+      wrap.appendChild(section('Attached Documents', [
+        { k:'Files on record', v: docNames.length ? docNames.join(', ') : null, span2:true },
+      ]));
+    }
+
+    if(extra.notes){
+      wrap.appendChild(section('Notes for Registrar', [
+        { k:'Notes', v: extra.notes, span2:true },
+      ]));
+    }
+
+    wrap.appendChild(section('Declaration', [
+      { k:'Signed By (Registrar / Data Entry Officer)', v: extra.declName },
+      { k:'Date Signed', v: fmtDate(extra.declDate) },
+      { k:'Last Updated By', v: extra.updatedBy },
+      { k:'Last Updated Date', v: fmtDate(extra.updatedDate) },
+    ]));
+
+    wrap.insertAdjacentHTML('beforeend', `
+      <div class="declaration-seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div>
+          <b>This information is 100% correct and has been approved.</b>
+          <span>Certified by F. Bambayan Academy's Registrar's Office${extra.declName ? ' — ' + escapeHtml(extra.declName) : ''}${extra.declDate ? ' on ' + escapeHtml(fmtDate(extra.declDate)) : ''}.</span>
+        </div>
+      </div>`);
+
+    body.appendChild(wrap);
+
+    if(staffProfile){
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+      foot.innerHTML = `
+        <div class="signed-in">Viewing as <b>${escapeHtml(staffProfile.full_name || staffProfile.name || staffProfile.role)}</b> (${escapeHtml(staffProfile.role || 'Staff')})</div>
+        <button class="btn-logout" id="verifyLogoutBtn">Sign out</button>`;
+      document.getElementById('card').appendChild(foot);
+      document.getElementById('verifyLogoutBtn').addEventListener('click', async () => {
+        try{ await window.sb.auth.signOut(); }catch(e){}
+        window.location.reload();
+      });
+    }
+  }
+
+  async function main(){
+    const params = new URLSearchParams(window.location.search);
+    const stuIdCode = (params.get('id') || params.get('student_id') || params.get('sid') || '').trim();
+
+    if(!stuIdCode){ renderNoId(); return; }
+    if(!window.sb){ renderError('Verification service is not configured on this device.'); return; }
+
+    let pub;
+    try{
+      const { data, error } = await window.sb.rpc('verify_student_public', { p_student_code: stuIdCode });
+      if(error) throw error;
+      pub = Array.isArray(data) ? data[0] : data;
+    }catch(err){
+      console.error('[Verify] lookup failed', err);
+      renderError((err && err.message) || 'Could not reach the verification service.');
+      return;
+    }
+    if(!pub){ renderNotFound(); return; }
+
+    // Anyone who scans the QR/opens this link sees the full bio data — the
+    // printed card carrying the QR code is treated as the access control,
+    // not a staff login. If a staff member happens to be signed in, we
+    // still note that in the footer, but it's no longer required to see
+    // the full record. verify_student_full() is a SECURITY DEFINER RPC
+    // (see 030_addendum_public_full_verify.sql) that deliberately bypasses
+    // the normal students_read_scoped RLS policy for this reason.
+    let staffProfile = null, fullRow = null;
+    try{
+      const { data: frow, error: fErr } = await window.sb.rpc('verify_student_full', { p_student_code: stuIdCode });
+      if(fErr) throw fErr;
+      fullRow = Array.isArray(frow) ? frow[0] : frow;
+    }catch(err){
+      console.warn('[Verify] full-record lookup failed (showing public view only)', err);
+    }
+    try{
+      const { profile } = await window.FBA.getSessionProfile();
+      if(profile && profile.is_active !== false && STAFF_ROLES.includes(profile.role)) staffProfile = profile;
+    }catch(err){ /* not signed in — fine, full record still shows */ }
+
+    await renderVerified(pub, staffProfile, fullRow);
+    renderCardAsPdf(); // auto-open as a PDF; falls back to this web page on failure
+  }
+
+  document.getElementById('openPdfBtn').addEventListener('click', renderCardAsPdf);
+
+  main();
+})();
+</script>
+</body>
+</html>
